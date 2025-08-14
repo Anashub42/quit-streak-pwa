@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <title>ตัวนับวันงดพฤติกรรม</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar__title">ตัวนับวันงดพฤติกรรม</div>
+    <button id="btnSettings" class="icon-btn" aria-label="ตั้งค่า">⚙️</button>
+  </header>
+
+  <nav class="bottom-nav">
+    <button id="tabSummary" class="tab active">สรุป</button>
+    <button id="tabDetail" class="tab">รายละเอียด</button>
+    <button id="btnAdd" class="fab" aria-label="เพิ่ม">＋</button>
+  </nav>
+
+  <main id="viewSummary" class="view active">
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="ค้นหา…" autocomplete="off" />
+      <select id="sort">
+        <option value="longest">นานสุด→สั้นสุด</option>
+        <option value="shortest">สั้นสุด→นานสุด</option>
+        <option value="newest">เพิ่มล่าสุด</option>
+        <option value="oldest">เพิ่มนานสุด</option>
+      </select>
+    </div>
+    <div id="list" class="cardlist"></div>
+    <p id="empty" class="empty">ยังไม่มีรายการ ลองกด ＋ เพื่อเพิ่มรายการแรก</p>
+  </main>
+
+  <main id="viewDetail" class="view">
+    <div id="detailHeader" class="detail-header">
+      <h1 id="detailTitle">—</h1>
+      <div id="detailStreak" class="streak-big">0 วัน</div>
+      <div id="detailMeta" class="meta">เริ่มเลิก: —</div>
+      <div id="detailMilestone" class="milestone">เป้าหมายถัดไป: —</div>
+    </div>
+
+    <section class="section">
+      <h2>คำอธิบาย</h2>
+      <textarea id="detailDesc" rows="4" placeholder="เหตุผล เป้าหมาย หรือทริก…"></textarea>
+    </section>
+
+    <section class="section">
+      <h2>การกระทำ</h2>
+      <div class="actions">
+        <button id="btnResetToday" class="btn warn">เริ่มนับใหม่ (วันนี้)</button>
+        <button id="btnSaveDetail" class="btn">บันทึก</button>
+        <button id="btnDelete" class="btn danger">ลบรายการ</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>สถิติ</h2>
+      <ul class="stats">
+        <li>สตรีคปัจจุบัน: <b id="statCurrent">0 วัน</b></li>
+        <li>สตรีคยาวสุด: <b id="statBest">0 วัน</b></li>
+        <li>รีเซ็ตทั้งหมด: <b id="statResets">0 ครั้ง</b></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="sheet" class="sheet">
+    <div class="sheet__content">
+      <h3 id="sheetTitle">เพิ่มรายการ</h3>
+      <label>สิ่งที่เลิกทำ
+        <input id="fTitle" type="text" placeholder="เช่น เลิกเล่นพนัน" />
+      </label>
+      <label>วันที่เริ่มเลิก
+        <input id="fDate" type="date" />
+      </label>
+      <label>คำอธิบาย (ไม่บังคับ)
+        <textarea id="fDesc" rows="3" placeholder="เหตุผล เป้าหมาย หรือทริก…"></textarea>
+      </label>
+      <div class="sheet__actions">
+        <button id="btnCancel" class="btn ghost">ยกเลิก</button>
+        <button id="btnSubmit" class="btn">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
